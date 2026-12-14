@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数恰好等于门槛的素数通过弱不等式入选。指数为一的素数在阶数二时被剔除，m 为一时因数分解支撑为空。",
+      "clause": "full-part",
+      "conclusion": "每个入选的素数贡献 p 的原指数次幂。比如 m=72 时，二阶强幂部分保留二的三次幂和三的二次幂，结果为 72。",
+      "definitions": "m.factorization p 是正整数 m 的素因数指数。support 只含指数为正的素数，filter 选指数至少为 r 的素数。",
+      "dependencies": "此段使用 Mathlib 的 Nat.factorization、有限支撑、Finset.filter 和 Finset.prod。源文件中的定义直接给出该乘积。",
+      "hypotheses": "双语定义的 m 为正、r 至少为二。实际调用的 m 是 n+i+1，已由正起点保证为正，r 固定为二。",
+      "nonvacuity": "例如 m=12 的二阶强幂部分是 4，而 m=18 的二阶强幂部分是 9。过滤确实会改变相邻正整数的比例。",
+      "quantifiers": "对给定的正整数 m 和阶数 r，积在满足门槛的每个素因数上各取一次。目标只在阶数二调用此定义。",
+      "scope_and_credit": "原书第 68 页以整除的精确指数定义 B，英稿称 full exponent，中文称完整指数，三处给出的幂次相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 或 m 为素数时，二阶过滤结果为空。段长 k=0 也会形成空的范围，但正段长前提将其排除。",
+      "clause": "empty-product",
+      "conclusion": "局部无入选素数时对应块因子仍为一，整段强幂乘积保持正值。中文假设也明确规定了同一个空积单位元。",
+      "definitions": "自然数乘法下 Finset.prod 的单位元为一。平方自由的正整数没有指数至少为二的素因数，故二阶强幂部分取一。",
+      "dependencies": "有限乘积通过 Mathlib 的乘法幺半群单位元处理空集合。该定义同样适用于分解支撑非空而过滤后为空的整数。",
+      "hypotheses": "空积口径用于被纳入的正整数，例如 n=5 且 i=0 时调用 m=6。正段长仍要求 k 至少为一。",
+      "nonvacuity": "n=5、k=1 时原整数为 6，强幂部分为 1，所以这条约定在目标域内实际产生比值六分之一。",
+      "quantifiers": "空积规则适用于任何输入 m 的过滤结果为空的情形。即使正段长保证区间积非空，单个整数的强幂部分仍可能为空积。",
+      "scope_and_credit": "两种语言显式说明了原书乘积记号所用的标准空积约定。该约定处理平方自由项，并保持原书正段长的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k=1 时范围只含索引零，正好计算 B₂(n+1)。当 k=2 时恰好计算 n+1 与 n+2 的两项。",
+      "clause": "block-product",
+      "conclusion": "把 r 置为二后，block 2 n k 就是第 68 页所定义的 G(n,k)。双语定义将阶数写为参数，并在所问等式中专取二阶。",
+      "definitions": "先对每个 n+j 计算 fullPart，再取有限乘积。不同项中同一素数的指数分别筛选，故具体运算是逐项取强幂部分。",
+      "dependencies": "Finset.range、自然数加法和有限乘积给出直接的一一索引对应。此段内部仅依赖已经定义的 fullPart。",
+      "hypotheses": "题面从正 n 及正 k 开始，所以区间含 k 个不同的正整数，其首项为 n+1，末项为 n+k。",
+      "nonvacuity": "n=7、k=2 的区间为 8 与 9，得到强幂积 72。该值也等于这两个整数的原乘积。",
+      "quantifiers": "Finset.range k 的 i 从零到 k 减一。令 j=i+1 后，j 从一到 k，恰好覆盖原书的每一个积因子。",
+      "scope_and_credit": "第 68 页定义的是逐项积。1976 年式（17）后和后来 E935 的材料采用先连乘再取强幂部分，比较时需要限定固定段长。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空段 k=0 排除。k=1 与 k=2 保留，其中 k=1 可用平方，k=2 可用由佩尔方程生成的相邻强幂数。",
+      "clause": "positive-length",
+      "conclusion": "肯定答案覆盖全部正段长。否定答案可由一个正段长上的失败推出，已有短段长例子不能决定该全称问句。",
+      "definitions": "Lean 用自然数类型和 1 ≤ k 表示正整数段长。中文的每个固定的正整数 k 与英文的 every fixed positive integer 对应。",
+      "dependencies": "此处用 Mathlib 中自然数的顺序及 Lean 的全称量词和蕴含。没有将关于 k 的外部性质作为假设。",
+      "hypotheses": "段长只有正性要求。原书等式后的 for every k 结合第 68 页从一开始的积，给出所有正段长的范围。",
+      "nonvacuity": "每个正段长都对应无穷多个合法起点。正长度的取值域包含三及其后继，各自施加真实的多项乘积条件。",
+      "quantifiers": "正段长是最外层全称变量。每次指定 k 后可分别选择比例和满足等式的起点，题面没有要求各段长共用见证。",
+      "scope_and_credit": "原书两位作者询问整个正段长范围。书中归功于马勒的构造仅支持长度二，因而保留原问的开放问题登记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零比例与负比例被排除。比例一允许，且当且仅当区间内每一项全为强幂数。因为逐项整除，实际比例不会超过一。",
+      "clause": "fixed-positive-ratio",
+      "conclusion": "该量词要求重复同一个精确值。否定它时，对所选长度的每个正比例都须给出只剩有限见证的结论。",
+      "definitions": "c 是实数比例。两边原整数乘积均为正，若等式成立，则 c 等于强幂积除以原连乘积，因而自动是正有理数。",
+      "dependencies": "实数的正序和自然数到实数的嵌入足以表达比例。正性由强幂部分和原积中各正整数因子保证。",
+      "hypotheses": "原书未另写常数为正，但两个乘积的每个因子都为正，任何满足等式的常数必为正。题面显式写出这项由等式蕴含的限制。",
+      "nonvacuity": "起点允许在每个阈值处另选，比例却必须事先固定。对 k=1 选择 c=1，并取 n 为任意大平方减一，即可满足这项要求。",
+      "quantifiers": "每个 k 固定之后只选一个 c。该存在量词在所有阈值及各阈值对应起点的量词外面，因此同一长度的见证必须共用一个正比例。",
+      "scope_and_credit": "原书下标 c_k 连同 for every k 支持按段长选常数。中英文和 Lean 对常数相对段长和起点的量词次序一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 为零时仍须给正起点。若见证只有有限多个，取超过其中最大值的 N 即违反 Lean 子句。若见证为空，任一 N 都无从取值。",
+      "clause": "unbounded-positive-starts",
+      "conclusion": "证明正向目标时要提供任意阈值以后的等式见证。否证时每个正比例可有自己的阈值，超过阈值的所有正起点须使等式失败。",
+      "definitions": "自然数的有界集合包含在有限初段中，故无穷多个正整数与任意阈值之后存在正整数见证等价。",
+      "dependencies": "使用自然数初段有限且自然数无上界这两项基本性质。实现直接写出阈值条件，无需引入滤子或无穷基数假设。",
+      "hypotheses": "两项条件分别为 n 至少达到本次阈值以及 n 至少为一。阈值可为零，但这不会把零起点纳入见证。",
+      "nonvacuity": "不能用单个很大的起点满足所有 N，因为可取它的后继作为阈值。选 n=N 时只要 n 为正且等式成立，就是合法见证。",
+      "quantifiers": "先任取自然数阈值 N，再选一个不小于 N 的正整数 n。c 位于此全称阈值量词外，固定比例的全部见证因此组成无界集。",
+      "scope_and_credit": "原书第 69 页的 infinitely often 与中文的无穷多个正整数对应。把起点限为正整数保留该无穷多次的要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=7、k=2 时二阶强幂积为 72，原积也为 72，可取比例一。n=5、k=1 时为一与六，所得比例为六分之一。",
+      "clause": "exact-product-equality",
+      "conclusion": "正方向是原书等式对每个正段长成立无穷多次。反方向是存在一个正段长，每个正比例都只能在有限多个正起点处精确成立。",
+      "definitions": "左边是二阶强幂部分的逐项积，右边把同一范围的原整数连乘积乘以 c。自然数嵌入实数保持加法和乘法。",
+      "dependencies": "仅需局部定义、自然数积和实数乘法及等号即可陈述。目标中没有加入 abc 猜想、渐近上界、佩尔结论或外部已证声明。",
+      "hypotheses": "起点为正、段长为正、比例为正，保证右侧原连乘积为正。因而把等式写成比值等于 c 在整个目标域内等价。",
+      "nonvacuity": "精确等式能区分不同起点的比例。即使某个二次尺度归一化的量无界，也只控制增长，无法直接确立此处同一非零比值的精确复现。",
+      "quantifiers": "此等式在给定 k、已选定 c 和当前阈值所找到的 n 上成立。左边阶数固定为二，等号两边的区间索引相同。",
+      "scope_and_credit": "原书第 69 页的等式覆盖此处的完整正向命题。Feng 等的第 4.2 节注 4.2 在 abc 猜想下推出长度至少三的比值趋零，因此只给出条件否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e704f3dade0b875d6b4c2c03bae6154375c91903109644753a4d9d0f29a94f79",
+  "repository": "lean4human/L4H-20261214-021935-FD05-ConsecutivePowerfulPartsRepeatFixedProductRatios",
+  "reviewer_operation": "site-review-NHBo6jTurwSMrpg_TzJPylz6Sv_wvf7c-DdF2ZM6Qx4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐页核读 UCSD 所存 1980 年版原书的 PDF 第 64–65 页。第 68 页定义精确素指数的强幂部分和逐项积，第 69 页明确写出所问的等式及 for every k，并用 infinitely often 限定起点。等式乘积为正，因而显式要求常数为正不改变命题。任意阈值之后有正见证当且仅当正见证集合无穷。闭合声明保留完整的逐段长全称问题，证明和否证各对应原问的一种答案。1976 年聚合积的零极限是反方向相关问法，Feng 等的零极限仅在 abc 猜想下成立。原书只给短段长构造，固定外部 Lean 结果处理其他子问或聚合积的二次尺度。",
+  "source_digest": "7b426459e74cab00a0d29c95ee65f20fd5160161547e3d9f0639aa8651d3b053",
+  "target_id": "proposition"
+}

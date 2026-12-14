@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9daa1703332f4ec99e3a1832230a1da588aeaee0d3ec8a71dfb8fc40afde8df4",
-      "source": {
-        "revision": "662bc1d099f75008378127bb39ef5b906b6f433b",
-        "path": "README.md",
-        "sha256": "7b426459e74cab00a0d29c95ee65f20fd5160161547e3d9f0639aa8651d3b053",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 8, Diophantine Problems, printed page 69. The equality in the continuation of the paragraph defining the block product on page 68.",
-        "prior_credit": "The book records Mahler’s Pell construction for two consecutive powerful numbers. Feng and coauthors record a conditional answer for fixed lengths at least three through the abc conjecture."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed positive integer $k$, is there a constant $c_k>0$ such that $G_2(n,k)=c_k\\prod_{i=1}^{k}(n+i)$ for infinitely many positive integers $n$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于连续整数强幂部分乘积固定比值反复出现的问题",
           "value": "命题先固定一个正比值，再量化任意大的起点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度零和起点零排除，阈值零允许，故仍须选正起点。过滤后无素因数时积为一。长度一可取平方，长度二由马勒的佩尔构造可得比例一。",
+        "correspondence": {
+          "conclusion": "P 断言每个正段长有一个正比值，可在任意阈值之后找到满足原等式的正起点。¬P 断言某个正段长下每个正比值仅出现有限次。",
+          "correspondence": "双语题面和定义对应同一组公式。自然数有限初段把无穷多个起点等价换成任意阈值之后有见证。右端正原积允许读成精确比值。",
+          "definitions": "原文 p^a 精确整除时取完整 p^a，只保留 a 至少为 r 的项。Lean 按指数过滤后逐项相乘。Finset.range 的零起点用加一平移，正好对上原文从一到 k 的乘积。",
+          "hypotheses": "长度 k 和起点 n 均取正整数。固定 c 按 k 选择并由正积推出为正。一般 r 阶定义用于说明，命题仅调用 r=2。",
+          "reviewer": "site-review-NHBo6jTurwSMrpg_TzJPylz6Sv_wvf7c-DdF2ZM6Qx4",
+          "scope": "本条对应第 69 页开头固定比值的等式。相邻的二次上界、弱上界和高阶强幂增长各有自己的量词与结论。",
+          "source_statement": "Erdős 与 Graham 的 1980 年专著第八节在印刷第 68 页定义 G，并在第 69 页以“but we cannot even disprove that infinitely often”引出固定比例等式，末句写“for every k”。两种语言将这句整理为同一个是否问句。"
+        },
+        "dependencies": "冻结文档与目标取同一提交。目标只导入 Mathlib，调用本地定义、自然数分解、有限乘积和实数算术。原书和外部成果用于来源审核和范围判断。题仓正式 elaboration 与证明或否证回执尚待取得。",
+        "domains": "自然数长度和起点均带正性条件。素指数、索引、强幂部分和整数乘积用自然数。常数及乘上常数后的等式用实数。见证等式自动把常数限制为原正整数积的实数商。",
+        "evidence": {
+          "audit_sha256": "da7afa53c0f240e82d56594055312eab986daeb9709c5bbff5631c7590cca902",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e704f3dade0b875d6b4c2c03bae6154375c91903109644753a4d9d0f29a94f79"
+        },
+        "nonvacuity": "每个固定长度都允许任意大的正起点。正分子和正分母使零比例无法充当见证。任意阈值要求排除有限组等式样本充当无穷多次。",
+        "preparer": "site-publication-662bc1d099f75008378127bb39ef5b906b6f433b",
+        "reviewer": "site-review-NHBo6jTurwSMrpg_TzJPylz6Sv_wvf7c-DdF2ZM6Qx4",
+        "source_sha256": "7b426459e74cab00a0d29c95ee65f20fd5160161547e3d9f0639aa8651d3b053",
+        "target_digest": "9daa1703332f4ec99e3a1832230a1da588aeaee0d3ec8a71dfb8fc40afde8df4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, Diophantine Problems, printed page 69. The equality in the continuation of the paragraph defining the block product on page 68.",
+        "path": "README.md",
+        "prior_credit": "The book records Mahler’s Pell construction for two consecutive powerful numbers. Feng and coauthors record a conditional answer for fixed lengths at least three through the abc conjecture.",
+        "revision": "662bc1d099f75008378127bb39ef5b906b6f433b",
+        "sha256": "7b426459e74cab00a0d29c95ee65f20fd5160161547e3d9f0639aa8651d3b053"
+      },
+      "state": "ready",
+      "target_digest": "9daa1703332f4ec99e3a1832230a1da588aeaee0d3ec8a71dfb8fc40afde8df4"
     }
   }
 }
